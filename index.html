@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VIPI feedback tracker | Cindy Ashley</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FDF6E8;--surface:#FFFBF2;--ink:#3B1F14;--muted:#6B5446;--line:#DCCDB6;--accent:#5C6325;--accent-ink:#FFF8EA;--mauve:#B58BA9;--choc:#3B1F14;
+--f:"Poppins","Trebuchet MS",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1A12;--surface:#3A261C;--ink:#F4EBDD;--muted:#CDBBA8;--line:#5A4235;--accent:#B9C66B;--accent-ink:#2A1A12;--mauve:#C9A3BE;--choc:#54332A}}
+:root[data-theme="dark"]{--bg:#2A1A12;--surface:#3A261C;--ink:#F4EBDD;--muted:#CDBBA8;--line:#5A4235;--accent:#B9C66B;--accent-ink:#2A1A12;--mauve:#C9A3BE;--choc:#54332A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.65}
+h1,h2,h3{line-height:1.15;margin:0 0 .6em}
+h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:1.4rem;font-weight:700;margin-bottom:1rem}
+h3{font-size:1rem;font-weight:600}
+a{color:var(--accent)}
+.wrap{max-width:62rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+.lede{color:var(--muted);max-width:60ch;font-size:1.05rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.5rem}
+.row{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr);margin:1rem 0}
+label{display:block;font-size:.8rem;font-weight:600;margin-bottom:.25rem;color:var(--muted)}
+select,input[type=text],textarea{width:100%;font:inherit;font-size:.9rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:5rem;resize:vertical}
+button{font:600 .9rem var(--f);padding:.6rem 1.2rem;border-radius:8px;border:2px solid var(--accent);cursor:pointer;background:none;color:var(--accent)}
+button.pri{background:var(--accent);color:var(--accent-ink)}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:.6rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+.wide{overflow-x:auto}
+.s{display:inline-block;border-radius:99px;padding:.05rem .6rem;font-size:.75rem;font-weight:700;background:var(--line)}
+.s1{background:#E8A39E;color:#3B1F14}.s2{background:#F2C98A;color:#3B1F14}.s3{background:#EEE3A0;color:#3B1F14}
+.bar{display:grid;grid-template-columns:11rem 1fr 2rem;gap:.7rem;align-items:center;font-size:.85rem;margin-bottom:.45rem}
+.bar i{display:block;height:.7rem;border-radius:99px;background:var(--accent);min-width:2px}
+.two{display:grid;gap:2rem;grid-template-columns:1.2fr 1fr}
+.rep{white-space:pre-wrap;font-size:.9rem;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none;margin:0}
+.tags li{font-size:.82rem;border:1px solid var(--line);border-radius:99px;padding:.2rem .8rem;background:var(--surface)}
+.note{font-size:.82rem;color:var(--muted)}
+@media (max-width:760px){.row,.two{grid-template-columns:1fr}.bar{grid-template-columns:8rem 1fr 1.6rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="note"><a href="https://cindyashley-ke.github.io/">&larr; Back to Cindy Ashley&rsquo;s portfolio</a></p>
+<h1>VIPI feedback tracker</h1>
+<p class="lede">A shared tag set that turns support messages into counts, and counts into product decisions. This is a working demo with sample data only. Nothing you type is sent anywhere.</p>
+
+<section>
+<h2>1. Tag a message</h2>
+<div class="card">
+<label for="sample">Pick a sample message, or write your own</label>
+<select id="sample"></select>
+<textarea id="msg" aria-label="Feedback message" placeholder="Paste feedback here. Leave out names, phone numbers, and order numbers."></textarea>
+<div class="btns" style="margin-top:.6rem"><button id="suggest" type="button">Suggest tags</button></div>
+<div class="row">
+<div><label for="app">App</label><select id="app"></select></div>
+<div><label for="theme">Theme</label><select id="theme"></select></div>
+<div><label for="sub">Sub-theme</label><input id="sub" type="text"></div>
+<div><label for="stage">Stage</label><select id="stage"></select></div>
+<div><label for="type">Type</label><select id="type"></select></div>
+<div><label for="sev">Severity</label><select id="sev"></select></div>
+</div>
+<div class="btns"><button id="add" class="pri" type="button">Add to tracker</button><span id="added" class="note" role="status" aria-live="polite" style="align-self:center"></span></div>
+<p class="note" style="margin:.8rem 0 0">&ldquo;Suggest tags&rdquo; uses simple keyword rules, not AI. In my Notion version, an AI assistant follows the same written rules.</p>
+</div>
+</section>
+
+<section>
+<h2>2. The tracker</h2>
+<div class="card wide"><table><thead><tr><th>Summary</th><th>App</th><th>Theme</th><th>Sub-theme</th><th>Type</th><th>Severity</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="btns"><button id="reset" type="button">Reset to the sample data</button></div>
+</section>
+
+<section>
+<h2>3. What the counts say</h2>
+<div class="two">
+<div class="card"><h3>Items by theme</h3><div id="bars"></div></div>
+<div class="card"><h3>Monthly report (built from the table)</h3><p class="rep" id="report"></p></div>
+</div>
+</section>
+
+<section>
+<h2>4. The rules behind it</h2>
+<div class="two">
+<div><h3>Severity</h3>
+<p><span class="s s1">S1</span> Money or orders affected, or many people blocked.<br><span class="s s2">S2</span> A task is broken but a workaround exists.<br><span class="s s3">S3</span> Minor or cosmetic.<br><span class="s">Q</span> A question, not a fault.</p>
+<h3 style="margin-top:1.2rem">When a problem becomes a ticket</h3>
+<p>When it is in a theme&rsquo;s top three two months in a row, or an S1 is reported twice in one month.</p></div>
+<div><h3>Tagging rules</h3>
+<ul style="padding-left:1.1rem;margin:0"><li>One primary theme per item.</li><li>Tag the cause, not the symptom. A missing refund is <em>Refunds and cancellations</em>, even if the customer complains about payment.</li><li>Keep customer details out of every record.</li><li>Read &ldquo;Training and how-to&rdquo; counts as a product signal: a rising count usually means a screen is unclear.</li></ul></div>
+</div>
+<h3 style="margin-top:1.8rem">The 12 themes</h3><ul class="tags" id="themes"></ul>
+</section>
+<p class="note">Sample data is paraphrased from real problems and contains no customer information. Built by Cindy Ashley.</p>
+</div>
+
+<script>
+(function(){
+var THEMES=['Account and access','Ordering and checkout','Payments and wallets','Refunds and cancellations','Delivery and fulfilment','Vendor operations','Rider operations','Offers and promotions','Transit','App performance and bugs','Feature requests','Training and how-to'];
+var APPS=['User','Vendor','Rider','Transit','Admin','Website'];
+var STAGES=['Before order','Vendor preparing','Rider pickup','In delivery','Delivered','After sale','Boarding','On trip','Payment'];
+var TYPES=['Bug','Process gap','Feature request','Training need','Policy question'];
+var SEV=['S1','S2','S3','Q'];
+var SEED=[
+['Order shows delivered but the customer says it never arrived','User','Delivery and fulfilment','Marked delivered, not received','Delivered','Process gap','S1'],
+['Cancelled order has not been refunded','User','Refunds and cancellations','Refund missing','After sale','Process gap','S1'],
+['Vendor asks whether the extra offer money was paid','Vendor','Offers and promotions','Offer payment gap','After sale','Process gap','S2'],
+['Rider completed an offline order and needs to be paid','Rider','Rider operations','Offline order payout','Delivered','Process gap','S2'],
+['App fare is not what the conductor charges','Transit','Transit','Fare mismatch','On trip','Process gap','S1'],
+['Conductor cannot pay for fuel without waiting for the owner','Transit','Transit','Cash approval delay','Payment','Process gap','S1'],
+['Customer does not see a delivery code on their app','User','Delivery and fulfilment','Delivery code issue','In delivery','Bug','S2']];
+var SAMPLES=['I never received my order but the app says delivered','My cancelled order was never refunded to my M-Pesa','The fare on the app is different from what the conductor asked for','I cannot log in to the vendor app','How do I withdraw my earnings?','The offer money was not paid to our store'];
+var RULES=[
+[/never|not received|didn.t get my order|delivered but/,['Delivery and fulfilment','Marked delivered, not received','Delivered','Process gap','S1']],
+[/refund/,['Refunds and cancellations','Refund missing','After sale','Process gap','S1']],
+[/fare|conductor|matatu/,['Transit','Fare mismatch','On trip','Process gap','S1']],
+[/fuel|owner approval/,['Transit','Cash approval delay','Payment','Process gap','S1']],
+[/code|otp/,['Delivery and fulfilment','Delivery code issue','In delivery','Bug','S2']],
+[/offer/,['Offers and promotions','Offer payment gap','After sale','Process gap','S2']],
+[/offline/,['Rider operations','Offline order payout','Delivered','Process gap','S2']],
+[/withdraw/,['Payments and wallets','Withdrawal question','After sale','Training need','Q']],
+[/log ?in|password|register/,['Account and access','Login failed','Before order','Bug','S2']],
+[/how (do|to)/,['Training and how-to','How-to question','Before order','Training need','Q']]];
+var KEY='vipi-feedback-demo',data;
+function $(i){return document.getElementById(i);}
+function fill(id,arr){$(id).innerHTML=arr.map(function(a){return '<option>'+a+'</option>';}).join('');}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+try{data=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){data=null;}
+if(!Array.isArray(data)||!data.length)data=SEED.slice();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+fill('app',APPS);fill('theme',THEMES);fill('stage',STAGES);fill('type',TYPES);fill('sev',SEV);
+$('sample').innerHTML='<option value="">Choose a sample message</option>'+SAMPLES.map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
+$('themes').innerHTML=THEMES.map(function(t){return '<li>'+t+'</li>';}).join('');
+$('sample').addEventListener('change',function(){$('msg').value=this.value;});
+$('suggest').addEventListener('click',function(){
+ var m=$('msg').value.toLowerCase(),hit=null;
+ for(var i=0;i<RULES.length;i++){if(RULES[i][0].test(m)){hit=RULES[i][1];break;}}
+ var app='User';
+ if(/rider/.test(m))app='Rider';else if(/vendor|store/.test(m))app='Vendor';else if(/conductor|fare|matatu/.test(m))app='Transit';
+ $('app').value=app;
+ if(hit){$('theme').value=hit[0];$('sub').value=hit[1];$('stage').value=hit[2];$('type').value=hit[3];$('sev').value=hit[4];$('added').textContent='Tags suggested. Check them, then add.';}
+ else{$('added').textContent='No rule matched. Choose the tags yourself.';}
+});
+$('add').addEventListener('click',function(){
+ var m=$('msg').value.trim();
+ if(!m){$('added').textContent='Write or pick a message first.';return;}
+ data.push([m.slice(0,120),$('app').value,$('theme').value,$('sub').value||'Not set',$('stage').value,$('type').value,$('sev').value]);
+ save();render();$('msg').value='';$('sample').value='';$('sub').value='';$('added').textContent='Added to the tracker.';
+});
+$('reset').addEventListener('click',function(){data=SEED.slice();save();render();$('added').textContent='';});
+function render(){
+ $('rows').innerHTML=data.map(function(r){
+  var sc=r[6]==='S1'?'s1':r[6]==='S2'?'s2':r[6]==='S3'?'s3':'';
+  return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[5])+'</td><td><span class="s '+sc+'">'+esc(r[6])+'</span></td></tr>';}).join('');
+ var c={};data.forEach(function(r){c[r[2]]=(c[r[2]]||0)+1;});
+ var top=Object.keys(c).sort(function(a,b){return c[b]-c[a];}),max=c[top[0]]||1;
+ $('bars').innerHTML=top.map(function(t){return '<div class="bar"><span>'+esc(t)+'</span><i style="width:'+(c[t]/max*100)+'%"></i><b>'+c[t]+'</b></div>';}).join('');
+ var s1=data.filter(function(r){return r[6]==='S1';}),g={};
+ s1.forEach(function(r){var k=r[3].toLowerCase();g[k]=(g[k]||0)+1;});
+ var rep=Object.keys(g).filter(function(k){return g[k]>=2;});
+ var t='Items tagged: '+data.length+'\n\nTop themes:\n'+top.slice(0,3).map(function(x,i){return (i+1)+'. '+x+' ('+c[x]+')';}).join('\n')+'\n\nS1 items: '+s1.length+'\n'+(s1.length?s1.map(function(r){return '- '+r[3];}).join('\n'):'None')+'\n\n';
+ t+=rep.length?'Raise a Jira ticket now, an S1 was reported twice:\n'+rep.map(function(k){return '- '+k;}).join('\n'):'No S1 problem has been reported twice yet, so no ticket is triggered by that rule.';
+ $('report').textContent=t;
+}
+render();
+})();
+</script>
+</body>
+</html>
