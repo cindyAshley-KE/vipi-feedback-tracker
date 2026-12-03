@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-.venv/
-.DS_Store
-.ipynb_checkpoints/
-# Never commit real data exports
-data/real_*
-data/private/
-*.xlsx
