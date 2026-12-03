@@ -1,0 +1,19 @@
+{
+  "weights": {
+    "consistency": 25,
+    "volume": 20,
+    "sales": 20,
+    "momentum": 15,
+    "recency": 20
+  },
+  "momentum_credit": {
+    "growing": 1.0,
+    "stable": 0.5,
+    "declining": 0.0
+  },
+  "thresholds": {
+    "healthy": 70,
+    "watch": 45
+  },
+  "comparable_sales_basis": "customer_paid"
+}
